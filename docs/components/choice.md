@@ -1,12 +1,14 @@
 # Choice: one option from a known list
 
-`gpui_adaptive::choice` · [index](../README.md)
+`fiber::choice` · [index](../README.md)
 
 Use `Choice` for a project, an agent, a category, an account or a theme.
 
 | Pointer | Touch |
 |---|---|
-| gpui-kit `Select`: keyboard navigation and type-ahead, with a search field from 8 options on (`SEARCHABLE_FROM`) | a field a finger presses, which opens the options as rows of a [sheet](sheet.md) with the chosen one marked; choosing one closes it |
+| gpui-kit `Select` — keyboard navigation and type-ahead, with a search field from 8 options on (`SEARCHABLE_FROM`) — drawn with `appearance(false)` inside Material's outlined field box | a field a finger presses, which opens the options as rows of a [sheet](sheet.md) with the chosen one marked; choosing one closes it |
+
+Both skins draw the same box around what chooses ([TextField](text-field.md)): 4 dp corners, the outline colour at rest, the label inside at the top. The toolkit's own select frame is not Material's and its corner is not a setting, so it is not drawn.
 
 | Pointer | Touch |
 |---|---|

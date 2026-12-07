@@ -1,16 +1,16 @@
 [workspace]
 resolver = "2"
-members = ["crates/gpui-adaptive", "crates/gallery"]
+members = ["crates/fiber", "crates/gallery"]
 
 [workspace.package]
-version = "0.6.2"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.95"
 license = "GPL-3.0"
 authors = ["Akergez"]
 
 [workspace.dependencies]
-gpui-adaptive = { path = "crates/gpui-adaptive" }
+fiber = { path = "crates/fiber" }
 gpui-kit = "0.7.0"
 # The colour engine the three applications share; Cargo.lock pins the commit.
 # The same source as theirs (a branch, not a rev), or Cargo would build it twice.

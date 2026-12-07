@@ -1,10 +1,10 @@
 # Sheet: a short task or a set of choices over the page
 
-`gpui_adaptive::sheet` · [index](../README.md)
+`fiber::sheet` · [index](../README.md)
 
 | Pointer | Touch |
 |---|---|
-| the content in a gpui-kit dialog, opened through `gpui_android_glue::back::open_dialog` (so a tablet's back closes it) | a bottom sheet (money-manager's `bottom_sheet.rs`, generalised) |
+| the content in Material's basic dialog, opened through `gpui_android_glue::back::open_dialog` (so a tablet's back closes it) | a bottom sheet (money-manager's `bottom_sheet.rs`, generalised) |
 
 | Touch: actions | Touch: form | Pointer: form |
 |---|---|---|
@@ -15,7 +15,7 @@
 - **Handle.** A handle across the top drags it, taken with `TouchDragEvent` (claimed with `prevent_default`) before it can become a scroll of the content. A mouse drags it too. Up makes it as tall as the window allows. Down past `PUT_AWAY_AT` (5 rem) puts it away. Short of that it settles back.
 - **Closing.** The window is dimmed behind it, and a press on the dimmed part, Escape, or the phone's back closes it. Each sheet holds a `back::Guard`.
 - **Stacking.** Sheets stack: a sheet opened from a sheet opens over it, and closing it uncovers the one under it as it was. The focus returns to what had it before.
-- **Motion.** It opens, closes and settles over `Scale::sheet_*` by its height. The content is never rebuilt and keeps its state.
+- **Motion.** It opens, closes and settles over `Scale::sheet_*` by its height, on the toolkit theme's motion tokens (`easing_move` is Material's emphasized curve, `easing_exit` its exit). The content is never rebuilt and keeps its state.
 - **Room.** It stays above the keyboard and the navigation bar (`Insets::typing()`) and leaves 2 rem of the window above it.
 - **Drawing.** Sheets are drawn by the window's [AppFrame](app-frame.md).
 

@@ -1,6 +1,6 @@
 [package]
 name = "gallery"
-description = "Every intent of gpui-adaptive in both skins"
+description = "Every intent of fiber in both skins"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,7 @@ authors.workspace = true
 publish = false
 
 [dependencies]
-gpui-adaptive.workspace = true
+fiber.workspace = true
 gpui-kit.workspace = true
 gpui-adaptive-colors.workspace = true
 gpui-android-glue.workspace = true

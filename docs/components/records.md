@@ -1,12 +1,12 @@
 # Records: a table with room, a list without
 
-`gpui_adaptive::records` · [index](../README.md)
+`fiber::records` · [index](../README.md)
 
 `Records` shows rows of data with columns. It is money-manager's transactions, generalised.
 
 | Pointer, Medium and up | Compact, or Touch |
 |---|---|
-| a table: a header row, numbers right-aligned in a medium weight, the selected row in the table's active colour; a sortable column sorts by a click on its header, with an arrow for the direction | a [ListRow](list.md) per record, built from the columns given the roles of title, subtitle and trailing |
+| a Material data table: a header row in the surface container with `radius_container` corners and label-medium text, numbers right-aligned in a medium weight, the selected row in the secondary container; no rules between the rows — the hover layer (8%) and the selection tell them apart; rows have `radius_chip` corners; a sortable column sorts by a click on its header, with an arrow in the primary colour for the direction. Beside a rail or a sidebar the page keeps `space_l` from the navigation, so the table never touches it | a [ListRow](list.md) per record, built from the columns given the roles of title, subtitle and trailing |
 | a record's [Tile](primitives.md) before the title cell | the tile leading the row |
 
 | Pointer | Touch |

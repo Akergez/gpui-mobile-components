@@ -1,12 +1,12 @@
 # Form: fields with one commitment
 
-`gpui_adaptive::form` · [index](../README.md)
+`fiber::form` · [index](../README.md)
 
 A form is a titled set of fields with Cancel and one commitment, such as "New expense — Add expense".
 
 | Pointer | Touch |
 |---|---|
-| a gpui-kit dialog (aiddiction's `ui/forms.rs`): title, fields, Cancel and the commitment; Enter commits, Escape cancels; on a tablet the dialog moves to the top while the keyboard is up and its fields scroll | a [bottom sheet](sheet.md) (money-manager's `open_form`): the title with Cancel and the commitment beside it at the top, the fields scrolling under it, the sheet above the keyboard; the keyboard's action key in a one-line field commits; back closes it |
+| a Material basic dialog (aiddiction's `ui/forms.rs`): headline-small title, fields, then Cancel and the commitment as text buttons at its end, no "×" in the corner; Enter commits, Escape cancels; on a tablet the dialog moves to the top while the keyboard is up and its fields scroll | a [bottom sheet](sheet.md) (money-manager's `open_form`): the title with Cancel and the commitment beside it at the top, the fields scrolling under it, the sheet above the keyboard; the keyboard's action key in a one-line field commits; back closes it |
 
 | Pointer | Touch |
 |---|---|
@@ -31,6 +31,8 @@ Form::new("New expense", fields)
 ```
 
 The fields are the owner's own view: its [TextField](text-field.md)s, [Choice](choice.md)s and [DateField](date-field.md)s, laid out as it likes. The form therefore keeps its state wherever it is shown. Without `commit`, the form is a panel with Done.
+
+On a pointer the dialog is Material's own — the same `surface-container-high`, 28 dp corners, no outline and 24 dp of room a [Confirm](confirm.md) has — and its actions are text buttons, the destructive one in the error colour. The sheet's commitment is a Material filled button at the skin's control height.
 
 `Form::close(window, cx)` closes the open form, dialog or sheet: for a commitment that finishes later, such as a server checked over the network before it is saved, which answers `false` and closes the form once the server has answered.
 

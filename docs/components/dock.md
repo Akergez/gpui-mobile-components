@@ -1,6 +1,6 @@
 # Dock: something that outlives the page
 
-`gpui_adaptive::dock` · [index](../README.md)
+`fiber::dock` · [index](../README.md)
 
 A dock is for a call (matterfast's call dock), a sync in progress, or music playing: something whose controls cannot live in the page it started on, because it goes on after that page is left.
 

@@ -1,12 +1,12 @@
 # Popup: something small beside what opened it
 
-`gpui_adaptive::popup` · [index](../README.md)
+`fiber::popup` · [index](../README.md)
 
 `Popup` is a button that opens content of the application's own over the page: a palette of reactions, who is in a call, the account and its teams.
 
 | Pointer | Touch |
 |---|---|
-| A gpui-kit popover under the button, closed by a press outside it, by Escape, or by what it holds once the choice is made | The same content in a [sheet](sheet.md), which back and a drag down close as well |
+| A popover under the button, closed by a press outside it, by Escape, or by what it holds once the choice is made; its frame is Material's — the container colour, 4 dp corners — not the toolkit's | The same content in a [sheet](sheet.md), which back and a drag down close as well |
 
 ## API
 

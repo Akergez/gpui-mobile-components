@@ -1,12 +1,12 @@
 <!-- card group="Foundations" title="Architecture and migration" app="aiddiction" -->
 <header class="card-h">
   <h1>How it fits together</h1>
-  <p>There is one new crate, <code>gpui-adaptive</code> (in this repository), between the toolkit and the apps. It adds no new engine: colours stay <code>gpui-adaptive-colors</code>, Android stays <code>gpui-android-glue</code>, and widgets stay gpui-kit wherever gpui-kit already has the behaviour.</p>
+  <p>There is one new crate, <code>fiber</code> (in this repository), between the toolkit and the apps. It adds no new engine: colours stay <code>gpui-adaptive-colors</code>, Android stays <code>gpui-android-glue</code>, and widgets stay gpui-kit wherever gpui-kit already has the behaviour.</p>
 </header>
 <section class="spec">
 <pre class="api">aiddiction · matterfast · money-manager          feature code: Screen, Collection, Form, Command … only
         │
-gpui-adaptive  (this repo)                         intents; each module = pub API + private pointer.rs / touch.rs
+fiber  (this repo)                         intents; each module = pub API + private pointer.rs / touch.rs
   ├─ form.rs        InputMode, WidthClass, Form::of
   ├─ scale.rs       radii, type, motion, density per skin (own Global)
   ├─ colors.rs      TouchPalette: cx.scheme() while the scheme is worn, else from cx.theme()
@@ -21,7 +21,7 @@ gpui-kit 0.7      gpui-adaptive-colors       gpui-android-glue 0.4 (+ gpui-mobil
 <pre class="api">gpui_kit::init(cx);
 gpui_adaptive_colors::init(Options::new(Color::from_u32(SEED)).remembered(remembered), cx);
 gpui_android_glue::init(cx);                 // run() does it on Android
-gpui_adaptive::init(input, cx);              // Touch from android_main's start, Pointer from main()</pre>
+fiber::init(input, cx);              // Touch from android_main's start, Pointer from main()</pre>
   <h2>Migration: replace each app's hand-made adaptive code, one intent at a time</h2>
   <table>
     <tr><th>Step</th><th>aiddiction</th><th>matterfast</th><th>money-manager</th></tr>

@@ -9,9 +9,13 @@
 #
 # Each line below is: name, size, input, route, demo. Pictures go to
 # target/shots/<name>.png.
+#
+# SHOTS_ONLY="desktop-lists phone-lists" takes only those, and SHOT_WAIT is
+# how long each window is given before it is photographed.
 set -Eeuo pipefail
 shots=target/shots
 mkdir -p "$shots"
+only=" ${SHOTS_ONLY:-} "
 runtime=$(mktemp -d)
 chmod 700 "$runtime"
 export XDG_RUNTIME_DIR=$runtime
@@ -32,6 +36,7 @@ export SWAYSOCK
 
 while read -r name size input route demo; do
   [[ -z $name || $name == \#* ]] && continue
+  [[ -n ${SHOTS_ONLY:-} && $only != *" $name "* ]] && continue
   swaymsg -q output HEADLESS-1 resolution "$size"
   style=()
   [[ $name == aiddiction-* ]] && style=(GALLERY_AIDDICTION=1)
@@ -64,6 +69,10 @@ tablet-lists        900x700 touch   person   -
 desktop-pick       1280x800 pointer lists    -
 phone-error         400x800 touch   feedback error
 desktop-error      1280x800 pointer feedback error
+desktop-menu       1280x800 pointer lists    menu
+desktop-lookup     1280x800 pointer lists    lookup
+desktop-calendar   1280x800 pointer input    calendar
+phone-menu          400x800 touch   lists    menu
 aiddiction-lists   1280x800 pointer lists    -
 aiddiction-person  1280x800 pointer person   -
 LIST

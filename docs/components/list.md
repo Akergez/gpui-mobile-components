@@ -1,15 +1,15 @@
 # ListRow, SectionHeader, Collection
 
-`gpui_adaptive::list` · [index](../README.md)
+`fiber::list` · [index](../README.md)
 
 These are lists of things: conversations, channels, records, projects, settings.
 
 | | Pointer | Touch |
 |---|---|---|
-| `ListRow` | dense: 1.75 rem, or 2.75 rem with a second line; the theme's hover; rounded | Material list item: 56 dp, or 72 dp with a second line; the pressed state layer |
-| selected | the sidebar's accent | the secondary container |
+| `ListRow` | Material's list row at desktop density: 44 px, or 56 px with a second line; 12 dp of room at each side, 12 dp between its parts, `radius_container` corners; the hover layer under a pointer | Material list item: 56 dp, or 72 dp with a second line; the pressed state layer |
+| selected | the secondary container | the secondary container |
 | commands | hover bar and right click ([ItemActions](item-actions.md)) | long press → sheet |
-| `SectionHeader` | small, semibold, muted | small, semibold, in the primary colour |
+| `SectionHeader` | small, Medium (500), muted | small, Medium (500), in the primary colour |
 | a tone on the header | the tone's colour ("Needs you" in warning) | the same |
 | `supporting` | a third line, small and muted; in a tone's colour with its icon | the same, in a three-line item |
 | `signal` | a stripe down the row's edge for what waits or works, a dot or a spinner under the trailing text | the dot or the spinner only |

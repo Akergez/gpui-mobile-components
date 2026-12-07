@@ -1,6 +1,6 @@
 # ColorField: a colour the person picks
 
-`gpui_adaptive::color_field` · [index](../README.md)
+`fiber::color_field` · [index](../README.md)
 
 Use `ColorField` for a colour of the person's own making: a category's, a label's. A few featured colours are a press away, any other comes from the palettes or is typed as hex.
 

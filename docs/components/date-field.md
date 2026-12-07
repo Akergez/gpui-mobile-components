@@ -1,6 +1,6 @@
 # DateField: a date, typed or picked
 
-`gpui_adaptive::date_field` · [index](../README.md)
+`fiber::date_field` · [index](../README.md)
 
 The field is a line of text first (money-manager's `date_field.rs`). A date is four or eight key presses, a calendar a dozen taps. The calendar is one button away for when the day of the week is what is known. The two are one value: typing a date moves the calendar to it, and picking a day writes it into the field.
 
@@ -15,7 +15,7 @@ Accepted forms (short ones are read against the field's date, or today):
 
 | Pointer | Touch |
 |---|---|
-| the calendar (gpui-kit `Calendar`) opens in a popup from the button beside the field, over the form rather than inside it | the calendar opens in a [sheet](sheet.md); picking a day closes it; the field's keyboard is digits |
+| the field is Material's outlined box, with the calendar button inside it as Material's trailing icon; the calendar itself (gpui-kit `Calendar`) opens in a popup over the form rather than inside it | the same box, the calendar button at the field's end; the calendar opens in a [sheet](sheet.md); picking a day closes it; the field's keyboard is digits |
 
 ![](../images/phone-input.png)
 
@@ -30,7 +30,9 @@ date.update(cx, |d, cx| d.set_date(day, window, cx));   // from the owner, witho
 date.read(cx).date();                                    // Option<NaiveDate>
 ```
 
-An event is emitted only when a whole date is typed or picked, and only when it differs from the current one. While what is typed is not a date, `date()` is `None`: a form asking for one says so instead of saving the date there was before. `focus(window, cx)` puts the keyboard in the field.
+An event is emitted only when a whole date is typed or picked, and only when it differs from the current one. While what is typed is not a date, `date()` is `None`: a form asking for one says so instead of saving the date there was before. `focus(window, cx)` puts the keyboard in the field. `toggle_calendar(window, cx)` opens the calendar if it is shut and shuts it if it is open: a popup on a pointer, a sheet under a finger.
+
+The field itself is the same Material outlined box every field of the system is drawn in ([TextField](text-field.md)), with gpui-kit's `Input` inside it without a box of its own. The pointer's popup is Material's popover surface — the container colour, 4 dp corners — not the toolkit's frame.
 
 ## Tests
 

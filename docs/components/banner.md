@@ -1,6 +1,6 @@
 # Banner: a standing state of the page
 
-`gpui_adaptive::banner` · [index](../README.md)
+`fiber::banner` · [index](../README.md)
 
 A banner sits under the page's bar for as long as a state lasts: "3 people are in a call — Join", "Server offline · retrying", "Sign in to continue". Unlike a [Notice](notice.md), it does not go away by itself.
 

@@ -1,6 +1,6 @@
 # Note: a sentence the page says
 
-`gpui_adaptive::note` · [index](../README.md)
+`fiber::note` · [index](../README.md)
 
 A note is what a page says in its own voice: what a list is for ("What the server can start in a project…"), what a form is doing ("Checking…"), why a section is empty, a path under a step. It is secondary text in the skin's small size.
 

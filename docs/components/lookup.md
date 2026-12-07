@@ -1,6 +1,6 @@
 # Lookup: from a directory too large to list
 
-`gpui_adaptive::lookup` · [index](../README.md)
+`fiber::lookup` · [index](../README.md)
 
 Use `Lookup` to pick people or channels, one or several (matterfast's `dialogs/picker.rs`). The owner answers every query: it subscribes to `LookupEvent::Query`, searches on the server or in a cache, and hands the results back with `set_results`. What has been chosen stays above the results as chips, each with a cross to take it back.
 
@@ -8,7 +8,7 @@ Use `Lookup` to pick people or channels, one or several (matterfast's `dialogs/p
 |---|---|
 | a dialog: the search field, the chips, the results; Done commits | a bottom sheet: the field first and focused, above the keyboard; back cancels |
 
-A single choice commits as soon as an option is pressed. With `multiple`, options toggle and Done commits.
+A single choice commits as soon as an option is pressed. With `multiple`, options toggle and Done commits. Done is Material's filled button at the skin's control height, not gpui-kit's own button.
 
 ![](../images/phone-lookup.png)
 

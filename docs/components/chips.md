@@ -1,12 +1,12 @@
 # Chips: what a view is narrowed to
 
-`gpui_adaptive::chips` · [index](../README.md)
+`fiber::chips` · [index](../README.md)
 
 Filter chips say which of several things a view shows: the categories a chart is of, the labels a list keeps. Any number can be on at once; "All" stands for none chosen.
 
 | Pointer | Touch |
 |---|---|
-| small outlined toggles; the ones on are tinted with the primary and bordered in it | Material 3 filter chips, 32 dp; the ones on are the secondary container with a check |
+| Material 3 filter chips, 32 dp, `radius_chip` corners, outlined; the ones on are the secondary container with a check; the hover layer under a pointer | the same chips; the ones on are the secondary container with a check |
 
 ## API
 
@@ -22,7 +22,7 @@ shares.iter().fold(Chips::new("bars").all("All"), |chips, share| {
 
 - Controlled: the owner keeps which chips are on and is told which was pressed.
 - `.dot(color)` gives the chip just added a dot of its thing's colour. While some chips are on, the dots of the others fade, so the chosen ones stand out on the chart too.
-- `.icon(icon, color)` gives it its thing's icon in that colour instead: a tag, drawn as it is on a record. On a finger a chip that is on shows the check in its place.
+- `.icon(icon, color)` gives it its thing's icon in that colour instead: a tag, drawn as it is on a record. A chip that is on shows the check in its place, in either skin.
 - The row wraps onto more rows as needed.
 - Each chip's element id is `(id, key)`, and "All"'s is `(id, "all")`.
 

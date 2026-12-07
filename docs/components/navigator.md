@@ -1,6 +1,6 @@
 # Navigator: columns when there is room, a stack when not
 
-`gpui_adaptive::navigator` · [index](../README.md)
+`fiber::navigator` · [index](../README.md)
 
 The application describes its pages as `Route`s. A route may name its **companion**, the page shown beside it when the window is wide enough: a conversation's companion is the conversation list, and a record's is the records. matterfast's places (a list, a conversation, its thread; on a phone the list is the main screen, as in Telegram) and aiddiction's page stack are both this one intent.
 
@@ -8,9 +8,11 @@ The application describes its pages as `Route`s. A route may name its **companio
 |---|---|
 | Expanded | the page and its companions beside it, up to three columns: a list, a conversation, its thread |
 | Medium | up to two: the page and its companion |
-| Compact | the top of the stack, with a way up. A page comes in sliding from the side (touch, 300 ms) or fading (pointer, 120 ms). |
+| Compact | the top of the stack, with a way up. A page comes in sliding from the side (touch, 300 ms) or fading (pointer, 250 ms). |
 
 The columns are found from the top down: the page, its companion, the companion's companion, as long as there is room. Columns have no way up. One column takes the room the others leave: the one whose route `grows()`, or the rightmost. The others are `Route::column_width()` wide (22 rem by default).
+
+A transition takes `Scale::page` and moves on the toolkit theme's motion tokens: `easing_move` is Material's emphasized curve — fast out of the gate, long into place — rather than an easing written out by hand.
 
 | Desktop: columns | Phone: stack |
 |---|---|
@@ -67,7 +69,7 @@ While the navigator is a stack and back goes somewhere, it holds a `gpui_android
 #[derive(Clone, PartialEq)]
 enum Route { Channels, Channel(ChannelId), Thread(PostId) }
 
-impl gpui_adaptive::Route for Route {
+impl fiber::Route for Route {
     fn companion(&self) -> Option<Self> {
         match self { Route::Channel(_) => Some(Route::Channels), _ => None }
     }

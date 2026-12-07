@@ -1,6 +1,6 @@
 # Avatar and Count: who, and how many
 
-`gpui_adaptive::identity` · [index](../README.md)
+`fiber::identity` · [index](../README.md)
 
 These are made once so that the same person looks the same in a sidebar, a feed and an inbox (matterfast's `kit.rs`).
 

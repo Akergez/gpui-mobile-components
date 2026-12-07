@@ -1,12 +1,12 @@
 # ItemActions: what can be done to one item
 
-`gpui_adaptive::item_actions` · [index](../README.md)
+`fiber::item_actions` · [index](../README.md)
 
 `ItemActions` holds the [commands](command.md) of one message, channel, record or task.
 
 | Pointer | Touch |
 |---|---|
-| The **quick** commands appear in a small bar at the row's top right while the pointer is over it (matterfast's `hover_actions.rs`). A **right click** opens every command in a context menu with key bindings. | A finger has no hover and no right button, so a **long press** opens the commands in a [sheet](sheet.md): quick ones first, then the rest, destructive last (matterfast's `post_sheet.rs`). The press is taken on its way down, ahead of text selection and of the row's own tap. |
+| The **quick** commands appear in a small bar at the row's top right while the pointer is over it (matterfast's `hover_actions.rs`). A **right click** opens every command in the system's point menu with key bindings — the toned `surface-container`, 4 dp corner and elevation 2 — not the toolkit's own context menu. | A finger has no hover and no right button, so a **long press** opens the commands in a [sheet](sheet.md): quick ones first, then the rest, destructive last (matterfast's `post_sheet.rs`). The press is taken on its way down, ahead of text selection and of the row's own tap. |
 
 ![](../images/phone-actions.png)
 

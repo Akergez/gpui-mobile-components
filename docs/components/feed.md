@@ -1,13 +1,13 @@
 # Feed, Message, Fold: a conversation as it is read
 
-`gpui_adaptive::feed` · [index](../README.md)
+`fiber::feed` · [index](../README.md)
 
 A feed is a conversation's messages, newest at the bottom: a channel in matterfast, a conversation with an agent in aiddiction. It follows what comes in until the reader scrolls away, and draws only what is on screen.
 
 | | Pointer | Touch |
 |---|---|---|
 | Column | at most `READING_WIDTH` (48 rem), centred, gpui-kit's scrollbar | the same column, edge to edge on a phone |
-| Your message (`Message::mine`) | a bubble at the end in the theme's `secondary` | a bubble in Material's `primary_container` |
+| Your message (`Message::mine`) | a bubble at the end in Material's `primary_container` | the same bubble |
 | Theirs (`Message::theirs`) | Markdown on the page, selectable, links through `on_link` | the same |
 | An aside (`Message::aside`) | a small centred line; a tone colours it | the same |
 | `Fold` | a quiet line with a chevron, its content indented | the same, a finger's height |

@@ -1,6 +1,6 @@
 # Empty: nothing yet, and the one thing to do about it
 
-`gpui_adaptive::empty` · [index](../README.md)
+`fiber::empty` · [index](../README.md)
 
 An empty state says there is nothing here yet and offers one thing to do, such as "Nothing needs you — New chat".
 

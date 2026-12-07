@@ -1,6 +1,6 @@
 # Menu: commands behind a button, or at a point
 
-`gpui_adaptive::menu` · [index](../README.md)
+`fiber::menu` · [index](../README.md)
 
 `Menu` offers several [commands](command.md) from one button: a toolbar's "More", a channel's menu, an application's main menu.
 
@@ -9,6 +9,8 @@
 | The button opens a gpui-kit dropdown menu: groups apart by a separator, each command with its key binding and its check | The button opens the commands as a [sheet](sheet.md) of rows (`Sheet::actions`), destructive ones last |
 
 The button is a `Command` too: its icon, and its label as the tooltip (or as the text, without an icon). What the button itself would do is not run; it opens the menu.
+
+The menu is the design kit's: `surface-container`, the extra-small (4 dp) corner, elevation 2 and 240 px wide (`kit::menu_width()`); each row is 36 dp high with a 12 dp inset, an 18 dp icon, label-large text and its shortcut at the end. The rows are gpui-kit's `PopupMenuItem::element`, so dispatch, disabled state, checks, keyboard navigation and the shortcut contract stay the toolkit's.
 
 ## API
 
@@ -21,7 +23,7 @@ Menu::new(Command::new("chat-more", "More").icon(IconName::Ellipsis))
 ```
 
 - `Command::checked(bool)` marks the option that is on: a priority, a sort order.
-- `.choice()`: the menu is a choice, its button showing what is chosen: outlined, with a caret, so that it reads as something to change rather than as text (an integration's select, a form field of a few options). Without it a button with no icon is a ghost button.
+- `.choice()`: the menu is a choice, its button showing what is chosen: outlined, with a caret, so that it reads as something to change rather than as text (an integration's select, a form field of a few options). In a window narrower than Expanded it is the command's icon with its label in the tooltip, so the page keeps room for its title and commands. Without it a button with no icon is a ghost button.
 
 ## At a point
 
@@ -29,7 +31,7 @@ Menu::new(Command::new("chat-more", "More").icon(IconName::Ellipsis))
 
 | Pointer | Touch |
 |---|---|
-| A popup menu at the point, drawn by the window's [AppFrame](app-frame.md) over everything else; closed by a choice, a press outside or Escape; the focus goes back where it was | The sheet of rows |
+| A popup menu at the point, drawn by the window's [AppFrame](app-frame.md) over everything else: the toned `surface_container`, 4 dp corner and elevation 2, 36 dp rows; closed by a choice, a press outside or Escape; the focus goes back where it was; the same 240 px. A menu behind a button opens the same way, at the press | The sheet of rows |
 
 `Menu::is_open_at(window, cx)` says whether one is up, for a scenario to check.
 

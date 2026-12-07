@@ -1,6 +1,6 @@
 # Code: text a machine wrote
 
-`gpui_adaptive::code` · [index](../README.md)
+`fiber::code` · [index](../README.md)
 
 `Code` shows a program's output as it was written: an agent's last lines of stderr, what a sign-in on the server prints. Both skins draw a monospaced block on the sunken colour, in the small size.
 

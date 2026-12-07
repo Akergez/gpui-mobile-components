@@ -1,12 +1,12 @@
 # Notice: a short message, with Undo
 
-`gpui_adaptive::notice` · [index](../README.md)
+`fiber::notice` · [index](../README.md)
 
-A notice is a short message that goes away by itself, with at most one action, such as "Record deleted — Undo".
+A notice is a short message that goes away by itself, with at most one action, such as "Record deleted — Undo". Both skins show Material's snackbar: the inverse surface, `radius_field` corners, elevation 3, its one action in `inverse-primary`.
 
 | Pointer | Touch |
 |---|---|
-| a gpui-kit notification at the window's corner; several stack; with an action it stays until dismissed or acted on | a Material snackbar on the inverse surface, above the navigation bar and the keyboard; one at a time, a new one replaces the one shown; gone after `Scale::notice` (4 s) |
+| the snackbar centred at the bottom of the window, above the status bar, at most 28 rem wide; one at a time, a new one replaces the one shown; gone after `Scale::notice` (6 s) | the snackbar above the navigation bar and the keyboard; one at a time, a new one replaces the one shown; gone after `Scale::notice` (4 s) |
 
 | Pointer | Touch |
 |---|---|
@@ -27,7 +27,7 @@ Notice::error("Could not reach the server").push(window, cx);   // tone(Tone::Da
 Notice::new("Saved").tone(Tone::Success).push(window, cx);
 ```
 
-The tone picks the toolkit notification's type on a pointer, and an icon in the tone's colour on the touch snackbar (which stays on the inverse surface). Keep it `Info` unless the news is a failure or a warning.
+The tone adds an icon in the tone's colour beside the message (the snackbar itself stays on the inverse surface). Keep it `Info` unless the news is a failure or a warning.
 
 | Pointer | Touch |
 |---|---|
@@ -42,4 +42,4 @@ The tone picks the toolkit notification's type on a pointer, and an icon in the 
 
 ## Built on
 
-gpui-kit `Notification` and `WindowExt::push_notification` (pointer); the crate's snackbar layer drawn by [AppFrame](app-frame.md) (touch).
+The crate's own snackbar layer, drawn by the window's [AppFrame](app-frame.md) in either skin. gpui-kit's `Notification` is not used at all: its frame and its stacking are not Material's, and neither its size nor its corner is a setting.

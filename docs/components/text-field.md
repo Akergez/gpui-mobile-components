@@ -1,12 +1,14 @@
 # TextField: a line of text, with a label, an error and a purpose
 
-`gpui_adaptive::field` · [index](../README.md)
+`fiber::field` · [index](../README.md)
 
 `TextField` is a line of text to type. It also covers amounts: the proposal's `Amount` is `TextFieldState::amount()` with a currency `suffix`.
 
 | Pointer | Touch |
 |---|---|
-| gpui-kit `Input` at its small size, the label over it | the `Input` at its large size (a finger's height), the label over it |
+| Material's outlined field, `scale.field` tall (44 px), the label inside at the top | the same field, `scale.field` tall (56 dp) |
+
+The box around the field is Material's in both skins: a 4 dp corner, the outline colour at rest, a 2 dp stroke in the primary colour with the focus, and the error colour when something is wrong. It is the one outlined box of the system (`field::field_box`): a [DateField](date-field.md) and a [Choice](choice.md) are drawn in it too, so no field is the toolkit's own frame. gpui-kit's `Input` and `Textarea` are drawn inside it with `appearance(false)`, without a box of their own.
 
 Under the field: the error while there is one, otherwise the help line.
 

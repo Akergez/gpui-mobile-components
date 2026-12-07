@@ -1,13 +1,13 @@
 # Setting and Swatches: a settings page
 
-`gpui_adaptive::setting` · [index](../README.md)
+`fiber::setting` · [index](../README.md)
 
 A settings page is a list of settings, each what it is beside what sets it. Every setting takes effect as it is chosen, so a settings page has no Save.
 
 | | Pointer | Touch |
 |---|---|---|
 | `Setting` | title and a line of explanation on the left, the control on the right; under them where they do not fit | Material's settings item: the title in the body size, the explanation under it, at least a two-line row's height |
-| `Swatches` | 24 px circles, a ring round the one picked, a tooltip with its name; "System" an outlined button | 40 dp circles; "System" a full-size button |
+| `Swatches` | 24 px circles, a ring round the one picked, a Material tooltip with its name; "System" a Material outlined button | 40 dp circles; the same outlined button at a finger's height |
 
 ![](../images/aiddiction-settings.png)
 
@@ -29,6 +29,8 @@ Stack::new()
 ```
 
 `control` goes beside the title; `below` takes the row's width (swatches, a theme browser).
+
+"System" is Material's pill button, outlined, at the skin's control height — not gpui-kit's own button, whose height and room are narrower than Material's. Each swatch's name is Material's tooltip (the inverse surface, 4 dp corners, no outline).
 
 ## Tests
 

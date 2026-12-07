@@ -1,6 +1,6 @@
 # Insets: the status bar, the navigation bar, the keyboard
 
-`gpui_adaptive::insets` · [index](../README.md)
+`fiber::insets` · [index](../README.md)
 
 `Insets::of(window)` reads the parts of the window the system covers in this frame, from `gpui-android-glue`:
 
@@ -25,7 +25,7 @@ Two helpers:
 | [Destinations](destinations.md), compact, bar shown | the bar pads `bars`; the content pads `keyboard_over_bars()`, so the bar goes under the keyboard |
 | [Destinations](destinations.md), bar hidden, or rail/sidebar | the content pads `typing()` |
 | [Sheet](sheet.md) | `typing()` under its content, and its full height ends at the keyboard |
-| [Notice](notice.md) (snackbar) | stands above `typing()` and the navigation bar |
+| [Notice](notice.md) (snackbar) | on a phone, stands above `typing()` and the navigation bar; on a desktop, above the status bar |
 | [Form](form.md) on a pointer (tablet) | the dialog rises to the top while the keyboard is up |
 
 ## Related glue

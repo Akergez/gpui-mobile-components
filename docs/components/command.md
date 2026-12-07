@@ -1,6 +1,6 @@
 # Command: one action, many entry points
 
-`gpui_adaptive::command` · [index](../README.md)
+`fiber::command` · [index](../README.md)
 
 A `Command` is one logical action: its id, label, icon, role, enabled state, and what it does. The same value becomes whatever the place it is offered in needs:
 
@@ -39,14 +39,23 @@ Command::new(("delete", record.id), "Delete record")
     .disabled(!record.is_editable())
     .on_trigger(move |window, cx| delete(record.id, window, cx));
 
-command.button(env);       // a gpui-kit Button sized for the skin
-command.icon_button(env);  // icon + tooltip (with the binding)
+command.button(env, cx);       // Material's button: a pill at the skin's control height
+command.icon_button(env, cx);  // icon + tooltip (with the binding)
 command.add_to(menu);      // into a PopupMenu
 command.run(window, cx);
-gpui_adaptive::command::in_offer_order(&commands); // destructive last
+fiber::command::in_offer_order(&commands); // destructive last
 ```
 
 Ids come from the domain (`("delete", record.id)`), and a command's id becomes its element id.
+
+## Buttons
+
+`command.button(env, cx)` and `command.icon_button(env, cx)` take the frame's `Env` and the `App`. Both are Material in both skins, and both come from the one place that shapes gpui-kit's components ([the index](../README.md#materials-shape-in-one-place)):
+
+- a **button** is a pill at the skin's control height (36 px on a pointer, 40 dp under a finger), with `space_l` of room at each side (16 px on a pointer, 24 dp under a finger), and label-large text in Medium weight. The role picks the variant: `primary()` is filled, `destructive()` is in the danger colour;
+- an **icon button** is a round target of `scale.target`: 48 dp with a 24 dp icon under a finger, 32 px with a 16 px icon under a pointer. It is ghost unless the command is the page's one primary one or it destroys, which are filled. Its label is the tooltip, with the key binding when the command has an action.
+
+`CommandButton::dense()` is the skin's small control, never smaller: a finger's target does not shrink.
 
 ## Tests
 
