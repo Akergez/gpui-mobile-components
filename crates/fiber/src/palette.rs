@@ -90,12 +90,16 @@ impl Palette {
         let scheme = cx.scheme();
         let theme = cx.theme();
         Palette {
-            surface: scheme.surface,
+            // Material 3 Expressive desktop contrast: pane cards use the
+            // brightest/lowest surface (`surface_container_lowest`), while the
+            // window frame, rail and gutters sit two steps deeper on
+            // `surface_container` so surfaces read distinctly without borders.
+            surface: scheme.surface_container_lowest,
             on_surface: scheme.on_surface,
             on_surface_variant: scheme.on_surface_variant,
-            surface_low: scheme.surface_container_low,
-            surface_container: scheme.surface_container,
-            surface_high: scheme.surface_container_high,
+            surface_low: scheme.surface_container,
+            surface_container: scheme.surface_container_high,
+            surface_high: scheme.surface_container_highest,
             surface_highest: scheme.surface_container_highest,
             dialog: match theme.mode.is_dark() {
                 true => scheme.surface_container_low,

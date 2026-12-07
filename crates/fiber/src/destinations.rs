@@ -605,7 +605,7 @@ impl RenderOnce for Destinations {
                             .min_w_0()
                             .h_full()
                             .pb(insets.typing())
-                            .when(self.content_gutter, |page| page.pl(scale.space_l))
+                            .when(self.content_gutter, |page| page.px(scale.space_l))
                             .child(content),
                     );
 

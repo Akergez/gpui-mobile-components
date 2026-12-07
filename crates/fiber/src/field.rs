@@ -330,6 +330,8 @@ pub struct TextField {
     suffix: Option<AnyElement>,
     cleanable: bool,
     disabled: bool,
+    borderless: bool,
+    pill: bool,
     on_key: Option<OnKey>,
     on_paste: Option<OnPaste>,
 }
@@ -344,6 +346,8 @@ impl TextField {
             suffix: None,
             cleanable: false,
             disabled: false,
+            borderless: false,
+            pill: false,
             on_key: None,
             on_paste: None,
         }
@@ -402,6 +406,20 @@ impl TextField {
 
     pub fn disabled(mut self, disabled: bool) -> Self {
         self.disabled = disabled;
+        self
+    }
+
+    /// Draws the input without Material's outlined box, for embedding inside a
+    /// capsule container such as [`crate::prim::composer_dock`].
+    pub fn borderless(mut self, borderless: bool) -> Self {
+        self.borderless = borderless;
+        self
+    }
+
+    /// Draws a compact Material 3 Expressive filled search pill (`rounded_full`,
+    /// `scale.control` tall) instead of an outlined rectangular form field.
+    pub fn pill(mut self, pill: bool) -> Self {
+        self.pill = pill;
         self
     }
 }
@@ -470,17 +488,35 @@ impl RenderOnce for TextField {
             (None, Some(help)) => Some(div().text_size(scale.small).text_color(muted).child(help)),
             (None, None) => None,
         };
-        // Material's outlined field: a 4 dp corner, the outline colour at
-        // rest, the primary colour 2 dp thick with the focus, the error
-        // colour when something is wrong, and the label inside at the top.
-        let field = v_flex()
-            .w_full()
-            .gap_1()
-            .child(
-                field_box(self.label, focused, error.is_some(), self.disabled, env, cx)
-                    .child(input),
-            )
-            .children(under);
+        let box_el = if self.borderless {
+            v_flex()
+                .w_full()
+                .min_h(scale.control)
+                .justify_center()
+                .px(gpui_kit::rems(0.25))
+                .when(self.disabled, |field| field.opacity(0.38))
+                .child(input)
+        } else if self.pill {
+            v_flex()
+                .w_full()
+                .h(scale.control)
+                .justify_center()
+                .px(gpui_kit::rems(0.75))
+                .rounded_full()
+                .bg(if focused {
+                    palette.surface
+                } else {
+                    palette.surface_high
+                })
+                .when(focused, |field| {
+                    field.border_1().border_color(palette.primary)
+                })
+                .when(self.disabled, |field| field.opacity(0.38))
+                .child(input)
+        } else {
+            field_box(self.label, focused, error.is_some(), self.disabled, env, cx).child(input)
+        };
+        let field = v_flex().w_full().gap_1().child(box_el).children(under);
         match self.on_key {
             Some(on_key) => offer_keys(field, on_key),
             None => field,

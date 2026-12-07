@@ -3,7 +3,7 @@
 //!
 //! Both skins are Material 3; what differs is the density the input asks
 //! for. The **pointer** scale is Material at desktop density: controls of
-//! 32, 36 and 40 px, rows of 44 and 56 px, an app bar of 64 px, a title bar
+//! 32, 36 and 40 px, rows of 44 and 56 px, an app bar of 52 px, a title bar
 //! of 44 px and a status bar of 28 px. The **touch** scale is Material at
 //! phone density: 40 dp buttons, 48 dp targets, 56 and 72 dp rows.
 //!
@@ -104,7 +104,7 @@ pub struct Scale {
 }
 
 impl Scale {
-    /// Material at desktop density: 36 px controls, 44 px rows, a 64 px app
+    /// Material at desktop density: 36 px controls, 44 px rows, a 52 px app
     /// bar, a title bar and a status bar of the window's own.
     pub fn pointer() -> Self {
         Scale {
@@ -114,7 +114,7 @@ impl Scale {
             target: rems(2.),
             row: rems(2.75),
             row_two_line: rems(3.5),
-            bar: rems(4.),
+            bar: rems(3.25),
             tab: rems(3.),
             group_gap: rems(0.75),
             field: rems(2.75),
@@ -130,7 +130,7 @@ impl Scale {
             radius_container: rems(0.75),
             radius_fab: rems(1.),
             radius_sheet: rems(1.75),
-            title: rems(1.375),
+            title: rems(1.125),
             title_root: rems(1.5),
             body: rems(0.875),
             small: rems(0.75),

@@ -423,9 +423,27 @@ impl Markdown {
     }
 }
 
+/// True when `text` has no Markdown syntax, links, mentions, custom emoji
+/// shortcodes, or line breaks, so a plain text element draws identically to
+/// `TextView::markdown` at a fraction of the layout cost during scrolling.
+fn is_plain_inline(text: &str) -> bool {
+    !text.bytes().any(|b| {
+        matches!(
+            b,
+            b'\n' | b'\r' | b'*' | b'_' | b'`' | b'[' | b']' | b'<' | b'>' | b'#' | b'~' | b'\\'
+                | b'@' | b':' | b'!' | b'|'
+        )
+    }) && !text.contains("http")
+}
+
 impl RenderOnce for Markdown {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let size = cx.scale().body;
+        if !self.selectable && is_plain_inline(&self.text) {
+            return div()
+                .when(!self.inherit_size, |text| text.text_size(size))
+                .child(self.text);
+        }
         let (on_link, on_link_menu) = (self.on_link, self.on_link_menu);
         let clicks = on_link.is_some() || on_link_menu.is_some();
         div()
@@ -611,4 +629,55 @@ impl RenderOnce for Pill {
             .children(self.icon.map(|icon| icon.xsmall().text_color(self.color)))
             .child(self.label)
     }
+}
+
+/// A centred Material 3 tonal pill that separates sections of a feed (a date,
+/// "New messages", or "N replies") without a horizontal hairline.
+pub fn feed_divider(
+    label: impl Into<SharedString>,
+    tone: Option<Tone>,
+    cx: &App,
+) -> AnyElement {
+    let palette = cx.palette();
+    let scale = cx.scale();
+    let (bg, fg) = match tone {
+        None => (palette.surface_container, palette.on_surface_variant),
+        Some(Tone::Danger) => (palette.error_container, palette.on_error_container),
+        Some(other) => {
+            let tint = other.color(cx);
+            (tint.opacity(0.16), tint)
+        }
+    };
+    row()
+        .w_full()
+        .justify_center()
+        .py(scale.space_xs)
+        .child(
+            div()
+                .flex_none()
+                .px(scale.space_m)
+                .py(rems(0.1875))
+                .rounded_full()
+                .bg(bg)
+                .text_color(fg)
+                .text_size(scale.small)
+                .font_weight(FontWeight::MEDIUM)
+                .child(label.into()),
+        )
+        .into_any_element()
+}
+
+/// A Material 3 Expressive rounded capsule dock for a chat or thread composer.
+pub fn composer_dock(cx: &App) -> Div {
+    let palette = cx.palette();
+    let scale = cx.scale();
+    row()
+        .flex_none()
+        .w_full()
+        .items_center()
+        .gap(scale.space_xs)
+        .px(scale.space_s)
+        .py(scale.space_xs)
+        .rounded(scale.radius_fab)
+        .bg(palette.surface_container)
 }

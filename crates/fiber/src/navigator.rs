@@ -585,6 +585,8 @@ impl<R: Route> Navigator<R> {
             Some((width_of, _)) => width_of(route, window_width, cx),
             None => px(0.),
         };
+        let gap = scale.space_s;
+        let gap_px = gap.to_pixels(window.rem_size());
         let mut edges = Vec::new();
         if let Some((_, on_resize)) = &self.resizable {
             let reset = |route: &R| -> Handler {
@@ -594,12 +596,14 @@ impl<R: Route> Navigator<R> {
             let mut at = px(0.);
             for (index, route) in columns.iter().enumerate().take(grows) {
                 at += pixels(route, cx);
-                edges.push(edge(index, at, true, reset(route), focus));
+                edges.push(edge(index, at + gap_px * 0.5, true, reset(route), focus));
+                at += gap_px;
             }
-            let mut at = px(0.);
+            let mut at = gap_px;
             for (index, route) in columns.iter().enumerate().skip(grows + 1).rev() {
                 at += pixels(route, cx);
-                edges.push(edge(index, at, false, reset(route), focus));
+                edges.push(edge(index, at + gap_px * 0.5, false, reset(route), focus));
+                at += gap_px;
             }
             if let Some(over) = &floating {
                 edges.push(edge(
@@ -612,7 +616,18 @@ impl<R: Route> Navigator<R> {
             }
         }
 
-        let mut row = h_flex().id(self.id).relative().size_full();
+        // Material 3 Expressive canonical multi-pane layout: every pane is a
+        // uniform `surface` rounded card separated by a crisp gutter of the
+        // window's `surface_low` frame — no alternating zebra stripes and no
+        // 1 px borders.
+        let mut row = h_flex()
+            .id(self.id)
+            .relative()
+            .size_full()
+            .gap(gap)
+            .pr(gap)
+            .pb(gap)
+            .bg(palette.surface_low);
         for (index, route) in columns.iter().enumerate() {
             let page = (self.render_page)(
                 route,
@@ -623,22 +638,16 @@ impl<R: Route> Navigator<R> {
                 window,
                 cx,
             );
-            let column = div().h_full().child(page);
+            let column = div()
+                .h_full()
+                .bg(palette.surface)
+                .rounded(scale.radius_fab)
+                .overflow_hidden()
+                .child(page);
             let column = match index.cmp(&grows) {
-                std::cmp::Ordering::Less => column
-                    .flex_none()
-                    .w(width(route, cx))
-                    .bg(palette.surface_low),
-                std::cmp::Ordering::Equal => column
-                    .flex_1()
-                    .min_w_0()
-                    .bg(palette.surface)
-                    .rounded_tl(scale.radius_container)
-                    .rounded_bl(scale.radius_container),
-                std::cmp::Ordering::Greater => column
-                    .flex_none()
-                    .w(width(route, cx))
-                    .bg(palette.surface_low),
+                std::cmp::Ordering::Less => column.flex_none().w(width(route, cx)),
+                std::cmp::Ordering::Equal => column.flex_1().min_w_0(),
+                std::cmp::Ordering::Greater => column.flex_none().w(width(route, cx)),
             };
             row = row.child(column);
         }
@@ -659,6 +668,9 @@ impl<R: Route> Navigator<R> {
                     .bottom_0()
                     .right_0()
                     .w(width(over, cx))
+                    .bg(palette.surface)
+                    .rounded_l(scale.radius_fab)
+                    .overflow_hidden()
                     .shadow_lg()
                     .occlude()
                     .child(page),

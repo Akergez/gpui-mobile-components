@@ -60,11 +60,11 @@ pub struct AppFrame {
     headline: Option<(SharedString, Option<SharedString>)>,
     bar: Option<AnyElement>,
     search: Option<Search>,
+    search_bar: Option<AnyElement>,
     status: Option<Status>,
     content: Option<AnyElement>,
     edge_to_edge: bool,
     title_bar: bool,
-    under_status_bar: bool,
 }
 
 impl AppFrame {
@@ -81,11 +81,11 @@ impl AppFrame {
             headline: None,
             bar: None,
             search: None,
+            search_bar: None,
             status: None,
             content: None,
             edge_to_edge: false,
             title_bar: true,
-            under_status_bar: false,
         }
     }
 
@@ -144,6 +144,14 @@ impl AppFrame {
         self
     }
 
+    /// A custom interactive search bar in the title bar's search slot (for
+    /// example, a live search input). Shown when the window has room, keeping
+    /// the frame's own height, typography, and window controls.
+    pub fn search_bar(mut self, element: impl IntoElement) -> Self {
+        self.search_bar = Some(element.into_any_element());
+        self
+    }
+
     /// The window's status bar, along the bottom: what is true of the window
     /// right now on the left (a selection, a count) and on the right (the
     /// zoom, a hint). A phone has the system's own bars instead.
@@ -176,18 +184,6 @@ impl AppFrame {
         self.edge_to_edge = edge_to_edge;
         self
     }
-
-    /// Says that the content draws its own top, under the status bar, and
-    /// keeps clear of it itself: an application with a title bar of its
-    /// own. The frame then draws no bar and no strip; it is the window's
-    /// colours and its layers.
-    pub fn under_status_bar(mut self, under_status_bar: bool) -> Self {
-        self.under_status_bar = under_status_bar;
-        if under_status_bar {
-            self.title_bar = false;
-        }
-        self
-    }
 }
 
 impl RenderOnce for AppFrame {
@@ -199,9 +195,7 @@ impl RenderOnce for AppFrame {
         // the title and primary action are never drawn twice.
         let headline = self.headline.filter(|_| env.width() != WidthClass::Compact);
         let rich = headline.is_some();
-        let top: AnyElement = if self.under_status_bar {
-            div().into_any_element()
-        } else if !self.title_bar {
+        let top: AnyElement = if !self.title_bar {
             // The pages draw the window's top themselves (`Screen::in_title_bar`).
             div().into_any_element()
         } else if env.input() == InputMode::Touch {
@@ -222,6 +216,7 @@ impl RenderOnce for AppFrame {
                 headline,
                 self.bar,
                 self.search,
+                self.search_bar,
                 env.width(),
                 cx,
             );
@@ -321,6 +316,7 @@ fn title_bar_content(
     headline: Option<(SharedString, Option<SharedString>)>,
     bar: Option<AnyElement>,
     search: Option<Search>,
+    search_bar: Option<AnyElement>,
     width: WidthClass,
     cx: &App,
 ) -> AnyElement {
@@ -361,6 +357,12 @@ fn title_bar_content(
         .gap(scale.space_m)
         .child(tile)
         .child(words)
+        .children(
+            roomy
+                .then_some(search_bar)
+                .flatten()
+                .map(|bar| div().flex_none().on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(bar)),
+        )
         .children(
             roomy
                 .then_some(search)

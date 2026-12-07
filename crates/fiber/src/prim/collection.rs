@@ -264,6 +264,10 @@ impl OffsetSpring {
 pub struct HorizontalScroll(gpui_kit::ScrollHandle);
 
 impl HorizontalScroll {
+    pub(crate) fn handle(&self) -> gpui_kit::ScrollHandle {
+        self.0.clone()
+    }
+
     /// The distance scrolled from the beginning of the strip.
     pub fn scrolled(&self) -> Pixels {
         -self.0.offset().x
